@@ -1,0 +1,73 @@
+cmake_minimum_required(VERSION 3.10)
+project(MoveIntCones)
+if(MSVC)
+    # Debug 配置
+    set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /MD")
+    # Release 配置
+    set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /MD")
+endif()
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_definitions(/D_USE_MATH_DEFINES)
+add_definitions(-DUSE_AVX)
+
+add_subdirectory(packages/json)
+if (CMAKE_GENERATOR MATCHES "Visual Studio")
+  set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+endif()
+
+#设置不生成MinSizeRel;RelWithDebInfo
+set(CMAKE_CONFIGURATION_TYPES "Debug;Release")
+
+include_directories(${CMAKE_SOURCE_DIR}/packages)
+
+# 设置OpenMesh和SuiteSparse的头文件路径
+include_directories(${CMAKE_SOURCE_DIR}/packages/OpenMesh/include)
+include_directories(${CMAKE_SOURCE_DIR}/packages/suitesparse/include/suitesparse)
+
+SET(EIGEN_PATH "D:/Library/eigen")
+include_directories(${EIGEN_PATH})
+set(GUROBI_HOME "D:/Library/Gurobi/win64")
+include_directories(${GUROBI_HOME}/include)
+SET(BOOST_PATH "D:/Library/boost/include")
+include_directories(${BOOST_PATH})
+link_directories(${GUROBI_HOME}/lib)
+# 设置OpenMesh和SuiteSparse的静态库路径
+link_directories(${CMAKE_SOURCE_DIR}/packages/OpenMesh/lib)
+link_directories(${CMAKE_SOURCE_DIR}/packages/suitesparse/lib)
+SET(BOOST_LIB_PATH "D:/Library/boost/lib")
+link_directories(${BOOST_LIB_PATH})
+
+
+
+file (GLOB MAIN_LFILE
+    src/main.cpp
+    src/MeshViewer/MeshDefinition.*
+)
+file (GLOB Algorithm_FILE
+    src/Algorithm/*
+)
+
+file (GLOB Toolbox_FILE
+    src/Toolbox/*
+)
+
+add_executable(${PROJECT_NAME}
+    ${MAIN_LFILE}
+    ${Algorithm_FILE}
+    ${Toolbox_FILE}
+)
+
+
+source_group(MAIN FILES ${MAIN_LFILE})
+source_group(Algorithm FILES ${Algorithm_FILE})
+source_group(Toolbox FILES ${Toolbox_FILE})
+file(GLOB SUITESPARSE_LIBS ${CMAKE_SOURCE_DIR}/packages/suitesparse/lib/*.lib)
+target_link_libraries(${PROJECT_NAME}
+#OpenMesh
+    OpenMeshCore OpenMeshTools
+    gurobi_c++md2017 gurobi110
+    ${SUITESPARSE_LIBS}
+    nlohmann_json::nlohmann_json
+)
