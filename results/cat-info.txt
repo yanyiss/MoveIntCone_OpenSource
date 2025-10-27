@@ -1,0 +1,21 @@
+obj: cat
+#V: 2332
+#Iteration: 84
+target distortion: 1
+resulting distortion: 0.171321
+#Cones: 8
+
+Time Info: (ms)
+init: 8
+addCones: 0
+moveCones: 1
+relocateCones: 3
+removeCones: 0
+calcDistortion: 0
+searchVariableCones: 0
+searchChangableCones: 0
+updateCof: 11
+gurobiSolve: 5
+updataUH: 6
+highgenus: 0
+total: 32

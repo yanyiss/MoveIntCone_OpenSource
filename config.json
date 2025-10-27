@@ -1,0 +1,38 @@
+{
+    "file": {
+        "global_dir": "D:/Code/IntMoveCone_command_line/",
+        "obj_name": "bunny",
+        "ht_file": "D:/Code/IntMoveCone_command_line//highgenus/ht.txt",
+        "is_highgenus": false,
+        "output_flag": true
+    },
+    "parameters": {
+        "iteration_times": 2000,
+        "time_limit": 600,
+        "target_distortion": 0.2,
+        "move_para": 0.5,
+        "lambda": 1000000.0,
+        "integer_bound": [
+            -1,
+            1
+        ],
+        "pair_maxdist_ratio": 0.0005,
+        "remove_distortionUp_threshold": 0.1,
+        "remove_threshold_decreasing_rate": 0.6,
+        "cone_num_penalty": 0.001,
+        "jump_remove_frequency": 1,
+        "gurobi_MaxVarNum": 30,
+        "initConesNum": 3
+    },
+    "method": {
+        "_comment": " ",
+        "method_type": 3,
+        "initial_cone_method": 1,
+        "add_cone_method": 0,
+        "eliminate_h": false
+    },
+    "debug": {
+        "gurobi_log": false,
+        "iteration_info": false
+    }
+}

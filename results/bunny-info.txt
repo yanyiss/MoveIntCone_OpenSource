@@ -1,0 +1,21 @@
+obj: bunny
+#V: 14290
+#Iteration: 218
+target distortion: 0.2
+resulting distortion: 0.164005
+#Cones: 20
+
+Time Info: (ms)
+init: 146
+addCones: 30
+moveCones: 11
+relocateCones: 2926
+removeCones: 3
+calcDistortion: 0
+searchVariableCones: 0
+searchChangableCones: 0
+updateCof: 2500
+gurobiSolve: 167
+updataUH: 2196
+highgenus: 0
+total: 5062
